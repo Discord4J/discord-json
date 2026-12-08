@@ -1,6 +1,7 @@
 package discord4j.discordjson.json;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.Id;
@@ -92,11 +93,18 @@ public interface ComponentData {
 
     Possible<UnfurledMediaItemData> media();
 
-    Possible<List<MediaGalleryItemData>> items();
+    Possible<List<ComponentData>> items();
 
     @JsonProperty("file_types")
     Possible<List<String>> fileTypes();
 
+    Possible<List<OverflowMenuGroupData>> groups();
+
+    Possible<Optional<Integer>> size();
+
+    /* Boolean for checkbox, integer color for color picker */
     @JsonProperty("default")
-    Possible<Boolean> isDefault();
+    Possible<Optional<JsonNode>> defaultValue();
+
+    Possible<Boolean> expanded();
 }
