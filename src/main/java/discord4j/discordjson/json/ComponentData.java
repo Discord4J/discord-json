@@ -92,7 +92,7 @@ public interface ComponentData {
 
     Possible<UnfurledMediaItemData> media();
 
-    Possible<List<MediaGalleryItemData>> items();
+    Possible<List<ComponentData>> items();
 
     @JsonProperty("file_types")
     Possible<List<String>> fileTypes();
