@@ -99,6 +99,8 @@ public interface ComponentData {
 
     Possible<List<OverflowMenuGroupData>> groups();
 
+    Possible<Optional<Integer>> size();
+
     @JsonProperty("default")
     Possible<Boolean> isDefault();
 }
