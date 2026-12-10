@@ -18,6 +18,6 @@ public interface CollapsibleComponentData extends ComponentData {
         return ImmutableCollapsibleComponentData.builder().type(CollapsibleComponentData.COMPONENT_TYPE_ID);
     }
 
-    List<OverflowMenuGroupData> groups();
+    List<CollapsibleItemData> items();
 
 }
