@@ -40,9 +40,9 @@ public class ComponentParser extends JsonDeserializer<ComponentData> {
     private static final Logger LOGGER = LogManager.getLogManager().getLogger(ComponentParser.class.getName());
 
     @Override
-    public ComponentData deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
-        JsonNode node = jsonParser.getCodec().readTree(jsonParser);
-        int typeId = (Integer) node.get("type").numberValue();
+    public ComponentData deserialize(final JsonParser jsonParser, final DeserializationContext deserializationContext) throws IOException {
+        final JsonNode node = jsonParser.getCodec().readTree(jsonParser);
+        final int typeId = node.get("type").numberValue().intValue();
 
         switch (typeId) {
             case ActionRowComponentData.COMPONENT_TYPE_ID:
