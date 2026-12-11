@@ -6,7 +6,6 @@ import discord4j.discordjson.component.MessageComponent;
 import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.ActionRowComponentData;
 import discord4j.discordjson.json.component.ButtonComponentData;
-import discord4j.discordjson.possible.Possible;
 import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
