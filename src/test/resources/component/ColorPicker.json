@@ -1,0 +1,6 @@
+{
+  "type": 28,
+  "custom_id": "color",
+  "required": true,
+  "default": 16711680
+}
