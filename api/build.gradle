@@ -2,7 +2,6 @@ dependencies {
     api platform(libs.jackson.bom)
     api libs.jackson.databind
     api libs.jspecify
-    implementation libs.jackson.datatype.jdk8
 }
 
 base {

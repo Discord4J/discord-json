@@ -1,6 +1,6 @@
 package discord4j.discordjson.json;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonDeserialize;
 import discord4j.discordjson.possible.Possible;
 import org.immutables.value.Value;
 

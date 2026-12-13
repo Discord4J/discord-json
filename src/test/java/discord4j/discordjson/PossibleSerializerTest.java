@@ -3,8 +3,8 @@ package discord4j.discordjson;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import discord4j.discordjson.json.ImmutableMyJson;
 import discord4j.discordjson.json.MyJson;
 import discord4j.discordjson.possible.Possible;
@@ -30,13 +30,14 @@ public class PossibleSerializerTest {
 
     @BeforeEach
     public void setUp() {
-        mapper = new ObjectMapper()
-                .registerModule(new PossibleModule())
-                .registerModule(new Jdk8Module())
-                .setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.NONE)
-                .setVisibility(PropertyAccessor.GETTER, JsonAutoDetect.Visibility.PUBLIC_ONLY)
-                .setDefaultPropertyInclusion(JsonInclude.Value.construct(JsonInclude.Include.CUSTOM,
-                        JsonInclude.Include.ALWAYS, PossibleFilter.class, null));
+        mapper = JsonMapper.builder()
+                .addModule(new PossibleModule())
+                .changeDefaultVisibility(vc -> vc
+                        .withVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.NONE)
+                        .withVisibility(PropertyAccessor.GETTER, JsonAutoDetect.Visibility.PUBLIC_ONLY))
+                .changeDefaultPropertyInclusion(incl -> JsonInclude.Value.construct(JsonInclude.Include.CUSTOM,
+                        JsonInclude.Include.ALWAYS, PossibleFilter.class, null))
+                .build();
     }
 
     @Test

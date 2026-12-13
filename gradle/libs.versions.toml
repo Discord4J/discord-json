@@ -1,6 +1,6 @@
 [versions]
 # Dependencies
-jackson = "2.23.0"
+jackson = "3.3.0"
 immutables = "2.12.3"
 jspecify = "1.0.1"
 junit = "5.14.4"
@@ -12,10 +12,8 @@ nexus-publish = "2.0.0"
 release-plugin = "3.2.0"
 
 [libraries]
-jackson-bom = { group = "com.fasterxml.jackson", name = "jackson-bom", version.ref = "jackson" }
-jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind" }
-jackson-datatype-jdk8 = { group = "com.fasterxml.jackson.datatype", name = "jackson-datatype-jdk8" }
-jackson-datatype-jsr310 = { group = "com.fasterxml.jackson.datatype", name = "jackson-datatype-jsr310" }
+jackson-bom = { group = "tools.jackson", name = "jackson-bom", version.ref = "jackson" }
+jackson-databind = { group = "tools.jackson.core", name = "jackson-databind" }
 
 immutables-value = { group = "org.immutables", name = "value", version.ref = "immutables" }
 immutables-builder = { group = "org.immutables", name = "builder", version.ref = "immutables" }

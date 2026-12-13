@@ -1,12 +1,11 @@
 package discord4j.discordjson.possible;
 
-import com.fasterxml.jackson.databind.BeanDescription;
-import com.fasterxml.jackson.databind.DeserializationConfig;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.deser.Deserializers;
-import com.fasterxml.jackson.databind.jsontype.TypeDeserializer;
-import com.fasterxml.jackson.databind.type.ReferenceType;
+import tools.jackson.databind.BeanDescription;
+import tools.jackson.databind.DeserializationConfig;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.deser.Deserializers;
+import tools.jackson.databind.jsontype.TypeDeserializer;
+import tools.jackson.databind.type.ReferenceType;
 import org.jspecify.annotations.Nullable;
 
 public class PossibleDeserializers extends Deserializers.Base {
@@ -21,9 +20,14 @@ public class PossibleDeserializers extends Deserializers.Base {
         this.readNullAsAbsent = readNullAsAbsent;
     }
 
+    @Override
+    public boolean hasDeserializerFor(DeserializationConfig config, Class<?> valueType) {
+        return Possible.class.isAssignableFrom(valueType);
+    }
+
     @Nullable
     @Override
-    public JsonDeserializer<?> findReferenceDeserializer(ReferenceType refType, DeserializationConfig config, BeanDescription beanDesc, TypeDeserializer contentTypeDeserializer, JsonDeserializer<?> contentDeserializer) throws JsonMappingException {
+    public ValueDeserializer<?> findReferenceDeserializer(ReferenceType refType, DeserializationConfig config, BeanDescription.Supplier beanDescRef, TypeDeserializer contentTypeDeserializer, ValueDeserializer<?> contentDeserializer) {
         if (refType.isTypeOrSubTypeOf(Possible.class)) {
             return new PossibleDeserializer(refType, null, contentTypeDeserializer, contentDeserializer,
                     readNullAsAbsent);

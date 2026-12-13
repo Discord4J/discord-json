@@ -56,7 +56,7 @@ allprojects {
             // adding links to javadocs for filling specific classes when not existing inside current javadoc
             links = [
                     rootProject.ext.jdk_javadoc,
-                    "https://www.javadocs.dev/com.fasterxml.jackson.core/jackson-databind/${rootProject.libs.versions.jackson.get()}/".toString()
+                    "https://www.javadocs.dev/tools.jackson.core/jackson-databind/${rootProject.libs.versions.jackson.get()}/".toString()
             ]
         }
         if (JavaVersion.current().isJava9Compatible()) {
@@ -67,7 +67,7 @@ allprojects {
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
         options.incremental = true
-        options.release = 8
+        options.release = 17
     }
 
     java {
@@ -93,8 +93,6 @@ dependencies {
     implementation platform(libs.jackson.bom)
 
     api libs.jackson.databind
-    implementation libs.jackson.datatype.jsr310
-    implementation libs.jackson.datatype.jdk8
 
     compileOnly libs.immutables.value
     compileOnly libs.immutables.builder

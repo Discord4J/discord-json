@@ -1,11 +1,11 @@
 package discord4j.discordjson.possible;
 
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.deser.ValueInstantiator;
-import com.fasterxml.jackson.databind.deser.std.ReferenceTypeDeserializer;
-import com.fasterxml.jackson.databind.jsontype.TypeDeserializer;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.deser.ValueInstantiator;
+import tools.jackson.databind.deser.std.ReferenceTypeDeserializer;
+import tools.jackson.databind.jsontype.TypeDeserializer;
 
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
@@ -14,14 +14,14 @@ public class PossibleDeserializer extends ReferenceTypeDeserializer<Possible<?>>
 
     private final boolean readNullAsAbsent;
 
-    public PossibleDeserializer(JavaType fullType, @Nullable ValueInstantiator vi, TypeDeserializer typeDeser, JsonDeserializer<?> deser,
+    public PossibleDeserializer(JavaType fullType, @Nullable ValueInstantiator vi, TypeDeserializer typeDeser, ValueDeserializer<?> deser,
                                 boolean readNullAsAbsent) {
         super(fullType, vi, typeDeser, deser);
         this.readNullAsAbsent = readNullAsAbsent;
     }
 
     @Override
-    protected PossibleDeserializer withResolved(TypeDeserializer typeDeser, JsonDeserializer<?> valueDeser) {
+    protected PossibleDeserializer withResolved(TypeDeserializer typeDeser, ValueDeserializer<?> valueDeser) {
         return new PossibleDeserializer(_fullType, _valueInstantiator, typeDeser, valueDeser, readNullAsAbsent);
     }
 

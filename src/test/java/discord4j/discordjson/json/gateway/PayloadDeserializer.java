@@ -16,13 +16,12 @@
  */
 package discord4j.discordjson.json.gateway;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.deser.std.StdDeserializer;
 import org.jspecify.annotations.Nullable;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -105,11 +104,11 @@ public class PayloadDeserializer extends StdDeserializer<GatewayPayload<?>> {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Override
-    public GatewayPayload<?> deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-        JsonNode payload = p.getCodec().readTree(p);
+    public GatewayPayload<?> deserialize(JsonParser p, DeserializationContext ctxt) {
+        JsonNode payload = ctxt.readTree(p);
 
         int op = payload.get(OP_FIELD).asInt();
-        String t = payload.get(T_FIELD).asText();
+        String t = payload.get(T_FIELD).asString();
         Integer s = payload.get(S_FIELD).isNull() ? null : payload.get(S_FIELD).intValue();
 
         Class<? extends PayloadData> payloadType = getPayloadType(op, t);
@@ -117,11 +116,11 @@ public class PayloadDeserializer extends StdDeserializer<GatewayPayload<?>> {
             JsonNode d = payload.get(D_FIELD);
             JsonNode unavailable = d.get("unavailable");
             if (unavailable != null && unavailable.asBoolean()) {
-                PayloadData data = p.getCodec().treeToValue(d, UnavailableGuildCreate.class);
+                PayloadData data = ctxt.readTreeAsValue(d, UnavailableGuildCreate.class);
                 return new GatewayPayload(Objects.requireNonNull(Opcode.forRaw(op)), data, s, t);
             }
         }
-        PayloadData data = payloadType == null ? null : p.getCodec().treeToValue(payload.get(D_FIELD), payloadType);
+        PayloadData data = payloadType == null ? null : ctxt.readTreeAsValue(payload.get(D_FIELD), payloadType);
 
         return new GatewayPayload(Objects.requireNonNull(Opcode.forRaw(op)), data, s, t);
     }

@@ -3,14 +3,13 @@ package discord4j.discordjson.json.rest;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.deser.DeserializationProblemHandler;
-import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.deser.DeserializationProblemHandler;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.*;
 import discord4j.discordjson.possible.PossibleFilter;
@@ -35,23 +34,23 @@ public class RestDeserializationTest {
 
     @BeforeEach
     public void setUp() {
-        mapper = new ObjectMapper()
-            .registerModule(new PossibleModule())
-            .registerModule(new JavaTimeModule())
-            .registerModule(new Jdk8Module())
-            .setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.NONE)
-            .setVisibility(PropertyAccessor.GETTER, JsonAutoDetect.Visibility.PUBLIC_ONLY)
+        mapper = JsonMapper.builder()
+            .addModule(new PossibleModule())
+            .changeDefaultVisibility(vc -> vc
+                        .withVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.NONE)
+                        .withVisibility(PropertyAccessor.GETTER, JsonAutoDetect.Visibility.PUBLIC_ONLY))
             .addHandler(new DeserializationProblemHandler() {
                 @Override
-                public boolean handleUnknownProperty(DeserializationContext ctxt, JsonParser p, JsonDeserializer<
-                    ?> deserializer, Object beanOrClass, String propertyName) throws IOException {
+                public boolean handleUnknownProperty(DeserializationContext ctxt, JsonParser p, ValueDeserializer<
+                    ?> deserializer, Object beanOrClass, String propertyName) {
                     log.warn("Unknown property in {}: {}", beanOrClass, propertyName);
                     p.skipChildren();
                     return true;
                 }
             })
-            .setDefaultPropertyInclusion(JsonInclude.Value.construct(JsonInclude.Include.CUSTOM,
-                JsonInclude.Include.ALWAYS, PossibleFilter.class, null));
+            .changeDefaultPropertyInclusion(incl -> JsonInclude.Value.construct(JsonInclude.Include.CUSTOM,
+                JsonInclude.Include.ALWAYS, PossibleFilter.class, null))
+                .build();
     }
 
     private <T> T read(String from, Class<T> into) throws IOException {

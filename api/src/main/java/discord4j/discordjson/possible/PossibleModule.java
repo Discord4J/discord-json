@@ -1,9 +1,9 @@
 package discord4j.discordjson.possible;
 
-import com.fasterxml.jackson.core.Version;
-import com.fasterxml.jackson.databind.Module;
+import tools.jackson.core.Version;
+import tools.jackson.databind.JacksonModule;
 
-public class PossibleModule extends Module {
+public class PossibleModule extends JacksonModule {
 
     public final static boolean DEFAULT_READ_NULL_AS_ABSENT = false;
 
@@ -29,7 +29,7 @@ public class PossibleModule extends Module {
     /**
      * Method to configure reading {@code null} values to {@link Possible} fields. If set to {@code true}, values will
      * be deserialized to {@link Possible#absent()}, to be used as an escape hatch and accept {@code null} values into
-     * a {@code Possible<T>} field, avoiding a {@link com.fasterxml.jackson.databind.exc.ValueInstantiationException}.
+     * a {@code Possible<T>} field, avoiding a {@link tools.jackson.databind.exc.ValueInstantiationException}.
      * In this regard, you would set this method to {@code true} only if you encounter such exceptions due to incorrect
      * field type or a transient issue with the JSON input.
      * <p>

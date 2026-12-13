@@ -16,7 +16,7 @@
  */
 package discord4j.discordjson.json.gateway;
 
-import com.fasterxml.jackson.databind.util.StdConverter;
+import tools.jackson.databind.util.StdConverter;
 
 public class OpcodeConverter extends StdConverter<Opcode<?>, Integer> {
 
