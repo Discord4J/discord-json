@@ -40,7 +40,7 @@ public interface EntitlementData {
     // The following fields will not be present in test entitlements
 
     @JsonProperty("starts_at")
-    Possible<String> startsAt();
+    Possible<Optional<String>> startsAt();
 
     // This field return data for canceled renews or null
     @JsonProperty("ends_at")

@@ -263,6 +263,12 @@ public class RestDeserializationTest {
     }
 
     @Test
+    public void readEntitlementData() throws IOException {
+        EntitlementData[] data = read("/rest/Entitlements.json", EntitlementData[].class);
+        log.info("{}", Arrays.asList(data));
+    }
+
+    @Test
     public void readSubscriptionData() throws IOException {
         SubscriptionData data = read("/rest/SubscriptionData.json", SubscriptionData.class);
         log.info("{}", data);
