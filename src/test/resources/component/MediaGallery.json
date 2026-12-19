@@ -1,0 +1,12 @@
+{
+  "type": 12,
+  "items": [
+    {
+      "media": {
+        "url": "https://example.com/a.png"
+      },
+      "description": "pic",
+      "spoiler": true
+    }
+  ]
+}

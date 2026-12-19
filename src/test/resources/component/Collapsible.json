@@ -1,0 +1,17 @@
+{
+  "type": 24,
+  "id": 1,
+  "items": [
+    {
+      "label": "Details",
+      "description": "More info",
+      "expanded": true,
+      "components": [
+        {
+          "type": 10,
+          "content": "hidden text"
+        }
+      ]
+    }
+  ]
+}
