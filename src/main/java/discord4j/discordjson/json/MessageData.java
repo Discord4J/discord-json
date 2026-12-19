@@ -95,4 +95,6 @@ public interface MessageData {
     Possible<List<ComponentData>> components();
 
     Possible<PollData> poll();
+
+    Possible<UserData> actor();
 }
