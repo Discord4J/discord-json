@@ -9,7 +9,7 @@ import org.immutables.value.Value;
 @Value.Immutable
 @JsonSerialize(as = ImmutableSubscriptionDelete.class)
 @JsonDeserialize(as = ImmutableSubscriptionDelete.class)
-public interface SubscriptionDelete {
+public interface SubscriptionDelete extends Dispatch {
 
     static ImmutableSubscriptionDelete.Builder builder() {
         return ImmutableSubscriptionDelete.builder();
