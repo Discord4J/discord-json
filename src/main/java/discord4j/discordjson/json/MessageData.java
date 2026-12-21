@@ -99,5 +99,7 @@ public interface MessageData {
 
     Possible<PollData> poll();
 
+    Possible<MessageCallData> call();
+
     Possible<UserData> actor();
 }
