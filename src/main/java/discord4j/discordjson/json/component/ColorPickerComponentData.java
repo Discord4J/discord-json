@@ -23,7 +23,7 @@ public interface ColorPickerComponentData extends ComponentData, IHasCustomId, I
     }
 
     @JsonProperty("default")
-    Possible<Optional<Integer>> defaultValue();
+    Possible<Integer> defaultValue();
 
     Possible<Optional<Integer>> value();
 
