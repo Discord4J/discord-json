@@ -101,5 +101,8 @@ public interface MessageData {
 
     Possible<MessageCallData> call();
 
+    @JsonProperty("shared_client_theme")
+    Possible<SharedClientThemeData> sharedClientTheme();
+
     Possible<UserData> actor();
 }

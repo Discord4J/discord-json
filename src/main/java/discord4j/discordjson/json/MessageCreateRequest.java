@@ -26,4 +26,7 @@ public interface MessageCreateRequest extends MessageSendRequestBase {
 
     @JsonProperty("sticker_ids")
     Possible<List<Id>> stickerIds();
+
+    @JsonProperty("shared_client_theme")
+    Possible<SharedClientThemeData> sharedClientTheme();
 }
