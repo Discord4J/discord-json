@@ -90,6 +90,9 @@ public interface MessageData {
     @JsonProperty("referenced_message")
     Possible<Optional<MessageData>> referencedMessage();
 
+    @JsonProperty("interaction_metadata")
+    Possible<MessageInteractionMetaData> interactionMetadata();
+
     Possible<MessageInteractionData> interaction();
 
     Possible<List<ComponentData>> components();
