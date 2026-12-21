@@ -23,7 +23,6 @@ import discord4j.discordjson.json.component.OverflowMenuComponentData;
 import discord4j.discordjson.json.component.RadioGroupComponentData;
 import discord4j.discordjson.json.component.RoleSelectComponentData;
 import discord4j.discordjson.json.component.SectionComponentData;
-import discord4j.discordjson.json.component.SectionV2ComponentData;
 import discord4j.discordjson.json.component.SeparatorComponentData;
 import discord4j.discordjson.json.component.StringSelectComponentData;
 import discord4j.discordjson.json.component.TextDisplayComponentData;
@@ -93,8 +92,6 @@ public class ComponentParser extends JsonDeserializer<ComponentData> {
                 return jsonParser.readValueAs(MenuActionItemComponentData.class);
             case ColorPickerComponentData.COMPONENT_TYPE_ID:
                 return jsonParser.readValueAs(ColorPickerComponentData.class);
-            case SectionV2ComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(SectionV2ComponentData.class);
             default:
                 ComponentParser.LOGGER.warning(() -> "Unrecognized component type " + typeId);
                 return jsonParser.readValueAs(ComponentData.class);
