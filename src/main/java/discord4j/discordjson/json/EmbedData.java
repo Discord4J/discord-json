@@ -36,9 +36,15 @@ public interface EmbedData {
 
     Possible<EmbedVideoData> video();
 
+    Possible<EmbedAudioData> audio();
+
     Possible<EmbedProviderData> provider();
 
     Possible<EmbedAuthorData> author();
 
     Possible<List<EmbedFieldData>> fields();
+
+    // TODO: components();
+
+    Possible<Integer> flags();
 }

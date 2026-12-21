@@ -23,4 +23,14 @@ public interface EmbedImageData {
     Possible<Integer> height();
 
     Possible<Integer> width();
+
+    @JsonProperty("content_type")
+    Possible<String> contentType();
+
+    @JsonProperty("placeholder_version")
+    Possible<Integer> placeholderVersion();
+
+    Possible<String> description();
+
+    Possible<Integer> flags();
 }
