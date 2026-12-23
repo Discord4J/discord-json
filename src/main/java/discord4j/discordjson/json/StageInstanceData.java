@@ -28,7 +28,7 @@ public interface StageInstanceData {
     @JsonProperty("privacy_level")
     int privacyLevel();
 
-    @JsonProperty("discovery_disabled")
-    boolean discoveryDisabled();
+    @JsonProperty("discoverable_disabled")
+    boolean discoverableDisabled();
 
 }
