@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.Id;
 import org.immutables.value.Value;
 
+import java.util.Optional;
+
 @Value.Immutable
 @JsonSerialize(as = ImmutableStageInstanceData.class)
 @JsonDeserialize(as = ImmutableStageInstanceData.class)
@@ -30,5 +32,8 @@ public interface StageInstanceData {
 
     @JsonProperty("discoverable_disabled")
     boolean discoverableDisabled();
+
+    @JsonProperty("guild_scheduled_event_id")
+    Optional<Id> guildScheduledEventId();
 
 }
