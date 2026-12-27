@@ -9,7 +9,7 @@ jsr305 = "3.0.2"
 findbugs-annotations = "3.0.1"
 # Plugins
 nexus-publish = "2.0.0"
-release-plugin = "3.2.0"
+release-plugin = "4.0.0"
 
 [libraries]
 jackson-bom = { group = "com.fasterxml.jackson", name = "jackson-bom", version.ref = "jackson" }
