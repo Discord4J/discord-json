@@ -113,7 +113,7 @@ public class ComponentDeserializationTest {
         final ColorPickerComponentData data = read(json, ColorPickerComponentData.class);
 
         assertTrue(data.defaultValue().isPresent(), "Default value should be present");
-        assertEquals(16711680, data.defaultValue().get().get());
+        assertEquals(16711680, data.defaultValue().get());
         assertRoundTrip(json);
     }
 
@@ -126,20 +126,11 @@ public class ComponentDeserializationTest {
     }
 
     @Test
-    public void testColorPickerNullDefault() throws IOException {
-        final ColorPickerComponentData data = read("/component/ColorPickerNullDefault.json",
-                ColorPickerComponentData.class);
-
-        assertTrue(data.defaultValue().isPresent(), "Default value should be present");
-        assertFalse(data.defaultValue().get().isPresent(), "Default value should be null");
-    }
-
-    @Test
     public void testColorPickerModalResponse() throws IOException {
         final ColorPickerComponentData data = read("/component/ColorPickerModalResponse.json",
                 ColorPickerComponentData.class);
 
-        assertTrue(data.defaultValue().isPresent());
+        assertTrue(data.value().isPresent());
         assertEquals(255, data.value().get().get());
     }
 

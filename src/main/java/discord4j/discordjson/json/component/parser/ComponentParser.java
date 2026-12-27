@@ -1,6 +1,7 @@
 package discord4j.discordjson.json.component.parser;
 
 import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.ObjectCodec;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -15,7 +16,7 @@ import discord4j.discordjson.json.component.ColorPickerComponentData;
 import discord4j.discordjson.json.component.ContainerComponentData;
 import discord4j.discordjson.json.component.FileComponentData;
 import discord4j.discordjson.json.component.FileUploadComponentData;
-import discord4j.discordjson.json.component.LabelComponentData;
+import discord4j.discordjson.json.component.LabelDataComponentData;
 import discord4j.discordjson.json.component.MediaGalleryComponentData;
 import discord4j.discordjson.json.component.MentionableSelectComponentData;
 import discord4j.discordjson.json.component.MenuActionItemComponentData;
@@ -40,61 +41,62 @@ public class ComponentParser extends JsonDeserializer<ComponentData> {
 
     @Override
     public ComponentData deserialize(final JsonParser jsonParser, final DeserializationContext deserializationContext) throws IOException {
-        final JsonNode node = jsonParser.getCodec().readTree(jsonParser);
-        final int typeId = node.get("type").numberValue().intValue();
+        ObjectCodec codec = jsonParser.getCodec();
+        JsonNode node = codec.readTree(jsonParser);
+        int typeId = node.required("type").intValue();
 
         switch (typeId) {
             case ActionRowComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(ActionRowComponentData.class);
+                return codec.treeToValue(node, ActionRowComponentData.class);
             case ButtonComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(ButtonComponentData.class);
+                return codec.treeToValue(node, ButtonComponentData.class);
             case StringSelectComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(StringSelectComponentData.class);
+                return codec.treeToValue(node, StringSelectComponentData.class);
             case TextInputComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(TextInputComponentData.class);
+                return codec.treeToValue(node, TextInputComponentData.class);
             case UserSelectComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(UserSelectComponentData.class);
+                return codec.treeToValue(node, UserSelectComponentData.class);
             case RoleSelectComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(RoleSelectComponentData.class);
+                return codec.treeToValue(node, RoleSelectComponentData.class);
             case MentionableSelectComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(MentionableSelectComponentData.class);
+                return codec.treeToValue(node, MentionableSelectComponentData.class);
             case ChannelSelectComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(ChannelSelectComponentData.class);
+                return codec.treeToValue(node, ChannelSelectComponentData.class);
             case SectionComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(SectionComponentData.class);
+                return codec.treeToValue(node, SectionComponentData.class);
             case TextDisplayComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(TextDisplayComponentData.class);
+                return codec.treeToValue(node, TextDisplayComponentData.class);
             case ThumbnailComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(ThumbnailComponentData.class);
+                return codec.treeToValue(node, ThumbnailComponentData.class);
             case MediaGalleryComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(MediaGalleryComponentData.class);
+                return codec.treeToValue(node, MediaGalleryComponentData.class);
             case FileComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(FileComponentData.class);
+                return codec.treeToValue(node, FileComponentData.class);
             case SeparatorComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(SeparatorComponentData.class);
+                return codec.treeToValue(node, SeparatorComponentData.class);
             case ContainerComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(ContainerComponentData.class);
-            case LabelComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(LabelComponentData.class);
+                return codec.treeToValue(node, ContainerComponentData.class);
+            case LabelDataComponentData.COMPONENT_TYPE_ID:
+                return codec.treeToValue(node, LabelDataComponentData.class);
             case FileUploadComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(FileUploadComponentData.class);
+                return codec.treeToValue(node, FileUploadComponentData.class);
             case RadioGroupComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(RadioGroupComponentData.class);
+                return codec.treeToValue(node, RadioGroupComponentData.class);
             case CheckboxGroupComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(CheckboxGroupComponentData.class);
+                return codec.treeToValue(node, CheckboxGroupComponentData.class);
             case CheckboxComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(CheckboxComponentData.class);
+                return codec.treeToValue(node, CheckboxComponentData.class);
             case CollapsibleComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(CollapsibleComponentData.class);
+                return codec.treeToValue(node, CollapsibleComponentData.class);
             case OverflowMenuComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(OverflowMenuComponentData.class);
+                return codec.treeToValue(node, OverflowMenuComponentData.class);
             case MenuActionItemComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(MenuActionItemComponentData.class);
+                return codec.treeToValue(node, MenuActionItemComponentData.class);
             case ColorPickerComponentData.COMPONENT_TYPE_ID:
-                return jsonParser.readValueAs(ColorPickerComponentData.class);
+                return codec.treeToValue(node, ColorPickerComponentData.class);
             default:
                 ComponentParser.LOGGER.warning(() -> "Unrecognized component type " + typeId);
-                return jsonParser.readValueAs(ComponentData.class);
+                return codec.treeToValue(node, ComponentData.class);
         }
     }
 
