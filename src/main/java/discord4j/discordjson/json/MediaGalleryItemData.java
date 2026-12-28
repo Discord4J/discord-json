@@ -12,8 +12,11 @@ import org.immutables.value.Value;
 @JsonDeserialize(as = ImmutableMediaGalleryItemData.class)
 public interface MediaGalleryItemData extends IHasMediaData, ICanHaveNullableDescriptionData, ICanBeSpoilerData {
 
-    static ImmutableMediaGalleryItemData.Builder builder() {
-        return ImmutableMediaGalleryItemData.builder();
+    static MediaGalleryItemData.Builder builder() {
+        return new Builder();
     }
+
+    class Builder extends ImmutableMediaGalleryItemData.Builder
+            implements IHasMediaData.Builder, ICanHaveNullableDescriptionData.Builder, ICanBeSpoilerData.Builder {}
 
 }

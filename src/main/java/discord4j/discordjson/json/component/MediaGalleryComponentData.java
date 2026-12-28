@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.MediaGalleryItemData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import org.immutables.value.Value;
 
 import java.util.List;
@@ -15,9 +16,12 @@ public interface MediaGalleryComponentData extends ComponentData {
 
     int COMPONENT_TYPE_ID = 12;
 
-    static ImmutableMediaGalleryComponentData.Builder builder() {
-        return ImmutableMediaGalleryComponentData.builder().type(MediaGalleryComponentData.COMPONENT_TYPE_ID);
+    static MediaGalleryComponentData.Builder builder() {
+        return new Builder().type(MediaGalleryComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableMediaGalleryComponentData.Builder
+            implements ICanHaveIdData.Builder {}
 
     List<MediaGalleryItemData> items();
 

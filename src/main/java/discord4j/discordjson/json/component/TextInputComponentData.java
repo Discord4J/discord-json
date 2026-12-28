@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.ICanHavePlaceholderData;
 import discord4j.discordjson.json.component.attribute.ICanHaveValueData;
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
@@ -25,8 +26,8 @@ public interface TextInputComponentData extends ComponentData, IHasCustomIdData,
     }
 
     class Builder extends ImmutableTextInputComponentData.Builder
-            implements IHasCustomIdData.Builder, ICanHaveValueData.Builder, ICanBeRequiredData.Builder,
-            ICanHavePlaceholderData.Builder, IHasStyleData.Builder {}
+            implements ICanHaveIdData.Builder, IHasCustomIdData.Builder, ICanHaveValueData.Builder,
+            ICanBeRequiredData.Builder, ICanHavePlaceholderData.Builder, IHasStyleData.Builder {}
 
     @JsonProperty("min_length")
     Possible<Integer> minLength();

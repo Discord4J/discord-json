@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import org.immutables.value.Value;
 
@@ -19,7 +20,7 @@ public interface LabelComponentData extends ComponentData, IHasLabelData, ICanHa
     }
 
     class Builder extends ImmutableLabelComponentData.Builder
-            implements IHasLabelData.Builder, ICanHaveDescriptionData.Builder {}
+            implements ICanHaveIdData.Builder, IHasLabelData.Builder, ICanHaveDescriptionData.Builder {}
 
     ComponentData component();
 

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanBeSpoilerData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.IHasChildsComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.immutables.value.Value;
@@ -23,7 +24,7 @@ public interface ContainerComponentData extends ComponentData, IHasChildsCompone
     }
 
     class Builder extends ImmutableContainerComponentData.Builder
-            implements IHasChildsComponentData.Builder, ICanBeSpoilerData.Builder {}
+            implements ICanHaveIdData.Builder, IHasChildsComponentData.Builder, ICanBeSpoilerData.Builder {}
 
     @JsonProperty("accent_color")
     Possible<Optional<Integer>> accentColor();

@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCountData;
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 import discord4j.discordjson.possible.Possible;
@@ -26,7 +27,8 @@ public interface FileUploadComponentData extends ComponentData, IHasCustomIdData
     }
 
     class Builder extends ImmutableFileUploadComponentData.Builder
-            implements IHasCustomIdData.Builder, ICanHaveRangedValueCountData.Builder, ICanBeRequiredData.Builder {}
+            implements ICanHaveIdData.Builder, IHasCustomIdData.Builder, ICanHaveRangedValueCountData.Builder,
+            ICanBeRequiredData.Builder {}
 
     Possible<List<Id>> values();
 

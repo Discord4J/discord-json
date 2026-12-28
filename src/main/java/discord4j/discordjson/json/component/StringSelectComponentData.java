@@ -6,6 +6,7 @@ import discord4j.discordjson.json.EmojiData;
 import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
 import discord4j.discordjson.json.component.attribute.ICanHaveEmojiData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import discord4j.discordjson.json.component.attribute.IHasValueData;
 import discord4j.discordjson.json.component.type.SelectComponentDataBase;
@@ -26,7 +27,7 @@ public interface StringSelectComponentData extends SelectComponentDataBase {
     }
 
     class Builder extends ImmutableStringSelectComponentData.Builder
-            implements SelectComponentDataBase.Builder {}
+            implements ICanHaveIdData.Builder, SelectComponentDataBase.Builder {}
 
     List<StringSelectOptionData> options();
 

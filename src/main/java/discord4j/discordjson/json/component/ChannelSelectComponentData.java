@@ -3,6 +3,7 @@ package discord4j.discordjson.json.component;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.type.SelectComponentData;
 import discord4j.discordjson.json.component.type.SelectComponentDataBase;
 import discord4j.discordjson.possible.Possible;
@@ -22,7 +23,7 @@ public interface ChannelSelectComponentData extends SelectComponentData {
     }
 
     class Builder extends ImmutableChannelSelectComponentData.Builder
-            implements SelectComponentDataBase.Builder {}
+            implements ICanHaveIdData.Builder, SelectComponentDataBase.Builder {}
 
     @JsonProperty("channel_types")
     Possible<List<Integer>> channelTypes();

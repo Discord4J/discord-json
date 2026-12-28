@@ -6,6 +6,7 @@ import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
 import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import discord4j.discordjson.json.component.attribute.IHasValueData;
@@ -27,7 +28,7 @@ public interface RadioGroupComponentData extends ComponentData, IHasCustomIdData
     }
 
     class Builder extends ImmutableRadioGroupComponentData.Builder
-            implements IHasCustomIdData.Builder, ICanBeRequiredData.Builder {}
+            implements ICanHaveIdData.Builder, IHasCustomIdData.Builder, ICanBeRequiredData.Builder {}
 
     List<RadioGroupOptionData> options();
 

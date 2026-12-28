@@ -8,6 +8,7 @@ import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanBeDisabledData;
 import discord4j.discordjson.json.component.attribute.ICanHaveCustomIdData;
 import discord4j.discordjson.json.component.attribute.ICanHaveEmojiData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.ICanHaveLabelData;
 import discord4j.discordjson.json.component.attribute.ICanHaveUrlData;
 import discord4j.discordjson.json.component.attribute.IHasStyleData;
@@ -27,7 +28,7 @@ public interface ButtonComponentData extends ComponentData, ICanHaveCustomIdData
     }
 
     class Builder extends ImmutableButtonComponentData.Builder
-            implements ICanHaveCustomIdData.Builder, ICanBeDisabledData.Builder, IHasStyleData.Builder,
+            implements ICanHaveIdData.Builder, ICanHaveCustomIdData.Builder, ICanBeDisabledData.Builder, IHasStyleData.Builder,
             ICanHaveLabelData.Builder, ICanHaveEmojiData.Builder, ICanHaveUrlData.Builder {}
 
     @JsonProperty("sku_id")

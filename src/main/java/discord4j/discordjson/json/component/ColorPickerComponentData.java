@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 import discord4j.discordjson.possible.Possible;
 import org.immutables.value.Value;
@@ -23,7 +24,7 @@ public interface ColorPickerComponentData extends ComponentData, IHasCustomIdDat
     }
 
     class Builder extends ImmutableColorPickerComponentData.Builder
-            implements IHasCustomIdData.Builder, ICanBeRequiredData.Builder {}
+            implements ICanHaveIdData.Builder, IHasCustomIdData.Builder, ICanBeRequiredData.Builder {}
 
     @JsonProperty("default")
     Possible<Integer> defaultValue();

@@ -3,6 +3,7 @@ package discord4j.discordjson.json.component;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import org.immutables.value.Value;
 
 import java.util.List;
@@ -14,9 +15,12 @@ public interface CollapsibleComponentData extends ComponentData {
 
     int COMPONENT_TYPE_ID = 24;
 
-    static ImmutableCollapsibleComponentData.Builder builder() {
-        return ImmutableCollapsibleComponentData.builder().type(CollapsibleComponentData.COMPONENT_TYPE_ID);
+    static CollapsibleComponentData.Builder builder() {
+        return new Builder().type(CollapsibleComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableCollapsibleComponentData.Builder
+            implements ICanHaveIdData.Builder {}
 
     List<CollapsibleItemData> items();
 

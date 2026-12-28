@@ -7,6 +7,7 @@ import discord4j.discordjson.json.component.attribute.ICanBeDisabledData;
 import discord4j.discordjson.json.component.attribute.ICanHaveCustomIdData;
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
 import discord4j.discordjson.json.component.attribute.ICanHaveEmojiData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.ICanHaveUrlData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import discord4j.discordjson.json.component.attribute.IHasStyleData;
@@ -25,7 +26,7 @@ public interface MenuActionItemComponentData extends ComponentData, ICanHaveCust
     }
 
     class Builder extends ImmutableMenuActionItemComponentData.Builder
-            implements ICanHaveCustomIdData.Builder, IHasLabelData.Builder, IHasStyleData.Builder,
+            implements ICanHaveIdData.Builder, ICanHaveCustomIdData.Builder, IHasLabelData.Builder, IHasStyleData.Builder,
             ICanHaveDescriptionData.Builder, ICanHaveEmojiData.Builder, ICanHaveUrlData.Builder,
             ICanBeDisabledData.Builder {}
 

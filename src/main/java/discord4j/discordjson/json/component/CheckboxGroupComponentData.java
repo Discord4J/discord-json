@@ -6,6 +6,7 @@ import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
 import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCountData;
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
@@ -28,7 +29,7 @@ public interface CheckboxGroupComponentData extends ComponentData, IHasCustomIdD
     }
 
     class Builder extends ImmutableCheckboxGroupComponentData.Builder
-            implements IHasCustomIdData.Builder, ICanBeRequiredData.Builder, ICanHaveRangedValueCountData.Builder {}
+            implements ICanHaveIdData.Builder, IHasCustomIdData.Builder, ICanBeRequiredData.Builder, ICanHaveRangedValueCountData.Builder {}
 
     List<CheckboxGroupOptionData> options();
 

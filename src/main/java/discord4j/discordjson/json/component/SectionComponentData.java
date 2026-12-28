@@ -3,6 +3,7 @@ package discord4j.discordjson.json.component;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.attribute.IHasChildsComponentData;
 import org.immutables.value.Value;
 
@@ -18,7 +19,7 @@ public interface SectionComponentData extends ComponentData, IHasChildsComponent
     }
 
     class Builder extends ImmutableSectionComponentData.Builder
-            implements IHasChildsComponentData.Builder {}
+            implements ICanHaveIdData.Builder, IHasChildsComponentData.Builder {}
 
     ComponentData accessory();
 

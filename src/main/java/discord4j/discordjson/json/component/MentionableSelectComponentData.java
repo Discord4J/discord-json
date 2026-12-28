@@ -2,6 +2,7 @@ package discord4j.discordjson.json.component;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
 import discord4j.discordjson.json.component.type.SelectComponentData;
 import discord4j.discordjson.json.component.type.SelectComponentDataBase;
 import org.immutables.value.Value;
@@ -18,6 +19,6 @@ public interface MentionableSelectComponentData extends SelectComponentData {
     }
 
     class Builder extends ImmutableMentionableSelectComponentData.Builder
-            implements SelectComponentDataBase.Builder {}
+            implements ICanHaveIdData.Builder, SelectComponentDataBase.Builder {}
 
 }
