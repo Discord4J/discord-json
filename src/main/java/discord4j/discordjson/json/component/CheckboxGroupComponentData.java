@@ -7,10 +7,10 @@ import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
 import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
 import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCountData;
-import discord4j.discordjson.json.component.attribute.ICanHaveValuesData;
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import discord4j.discordjson.json.component.attribute.IHasValueData;
+import discord4j.discordjson.json.component.attribute.interaction.IHasValuesInInteractionsData;
 import org.immutables.value.Value;
 
 import java.util.List;
@@ -18,7 +18,7 @@ import java.util.List;
 @Value.Immutable
 @JsonSerialize(as = ImmutableCheckboxGroupComponentData.class)
 @JsonDeserialize(as = ImmutableCheckboxGroupComponentData.class)
-public interface CheckboxGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData, ICanHaveRangedValueCountData, ICanHaveValuesData {
+public interface CheckboxGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData, ICanHaveRangedValueCountData, IHasValuesInInteractionsData {
 
     int COMPONENT_TYPE_ID = 22;
 
