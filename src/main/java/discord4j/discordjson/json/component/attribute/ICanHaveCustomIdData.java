@@ -1,10 +1,11 @@
 package discord4j.discordjson.json.component.attribute;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import discord4j.discordjson.possible.Possible;
 
-public interface IHasCustomId {
+public interface ICanHaveCustomIdData {
 
     @JsonProperty("custom_id")
-    String customId();
+    Possible<String> customId();
 
 }

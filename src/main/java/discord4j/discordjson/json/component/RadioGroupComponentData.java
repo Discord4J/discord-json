@@ -3,13 +3,13 @@ package discord4j.discordjson.json.component;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
-import discord4j.discordjson.json.component.attribute.ICanBeDefault;
-import discord4j.discordjson.json.component.attribute.ICanBeRequired;
-import discord4j.discordjson.json.component.attribute.ICanHaveDescription;
-import discord4j.discordjson.json.component.attribute.ICanHaveValue;
-import discord4j.discordjson.json.component.attribute.IHasCustomId;
-import discord4j.discordjson.json.component.attribute.IHasLabel;
-import discord4j.discordjson.json.component.attribute.IHaveValue;
+import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
+import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
+import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
+import discord4j.discordjson.json.component.attribute.ICanHaveValueData;
+import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
+import discord4j.discordjson.json.component.attribute.IHasLabelData;
+import discord4j.discordjson.json.component.attribute.IHasValueData;
 import org.immutables.value.Value;
 
 import java.util.List;
@@ -17,7 +17,7 @@ import java.util.List;
 @Value.Immutable
 @JsonSerialize(as = ImmutableRadioGroupComponentData.class)
 @JsonDeserialize(as = ImmutableRadioGroupComponentData.class)
-public interface RadioGroupComponentData extends ComponentData, IHasCustomId, ICanBeRequired, ICanHaveValue {
+public interface RadioGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData, ICanHaveValueData {
 
     int COMPONENT_TYPE_ID = 21;
 
@@ -30,7 +30,7 @@ public interface RadioGroupComponentData extends ComponentData, IHasCustomId, IC
     @Value.Immutable
     @JsonSerialize(as = ImmutableRadioGroupOptionData.class)
     @JsonDeserialize(as = ImmutableRadioGroupOptionData.class)
-    interface RadioGroupOptionData extends IHaveValue, IHasLabel, ICanHaveDescription, ICanBeDefault {
+    interface RadioGroupOptionData extends IHasValueData, IHasLabelData, ICanHaveDescriptionData, ICanBeDefaultData {
 
         static ImmutableRadioGroupOptionData.Builder builder() {
             return ImmutableRadioGroupOptionData.builder();

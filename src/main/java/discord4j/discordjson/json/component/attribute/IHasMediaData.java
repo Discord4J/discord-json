@@ -2,7 +2,7 @@ package discord4j.discordjson.json.component.attribute;
 
 import discord4j.discordjson.json.UnfurledMediaItemData;
 
-public interface IHasMedia {
+public interface IHasMediaData {
 
     UnfurledMediaItemData media();
 

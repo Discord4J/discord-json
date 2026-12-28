@@ -1,13 +1,13 @@
 package discord4j.discordjson.json.component.type;
 
 import discord4j.discordjson.json.ComponentData;
-import discord4j.discordjson.json.component.attribute.ICanBeDisabled;
-import discord4j.discordjson.json.component.attribute.ICanBeRequired;
-import discord4j.discordjson.json.component.attribute.ICanHavePlaceholder;
-import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCount;
-import discord4j.discordjson.json.component.attribute.IHasCustomId;
-import discord4j.discordjson.json.component.attribute.IHaveValues;
+import discord4j.discordjson.json.component.attribute.ICanBeDisabledData;
+import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
+import discord4j.discordjson.json.component.attribute.ICanHavePlaceholderData;
+import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCountData;
+import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
+import discord4j.discordjson.json.component.attribute.interaction.IHasValuesInInteractionsData;
 
-public interface SelectComponentDataBase extends ComponentData, IHasCustomId, ICanBeDisabled, ICanHaveRangedValueCount,
-        ICanBeRequired, ICanHavePlaceholder, IHaveValues {
+public interface SelectComponentDataBase extends ComponentData, IHasCustomIdData, ICanBeDisabledData, ICanHaveRangedValueCountData,
+        ICanBeRequiredData, ICanHavePlaceholderData, IHasValuesInInteractionsData {
 }

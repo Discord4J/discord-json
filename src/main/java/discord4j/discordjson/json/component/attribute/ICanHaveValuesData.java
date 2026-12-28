@@ -2,8 +2,10 @@ package discord4j.discordjson.json.component.attribute;
 
 import discord4j.discordjson.possible.Possible;
 
-public interface ICanHavePlaceholder {
+import java.util.List;
 
-    Possible<String> placeholder();
+public interface ICanHaveValuesData {
+
+    Possible<List<String>> values();
 
 }

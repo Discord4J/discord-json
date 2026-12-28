@@ -2,8 +2,8 @@ package discord4j.discordjson.json.component.attribute;
 
 import discord4j.discordjson.possible.Possible;
 
-public interface ICanHaveValue {
+public interface ICanHavePlaceholderData {
 
-    Possible<String> value();
+    Possible<String> placeholder();
 
 }

@@ -2,8 +2,8 @@ package discord4j.discordjson.json.component.attribute;
 
 import discord4j.discordjson.possible.Possible;
 
-public interface ICanHaveLabel {
+public interface ICanBeSpoilerData {
 
-    Possible<String> label();
+    Possible<Boolean> spoiler();
 
 }

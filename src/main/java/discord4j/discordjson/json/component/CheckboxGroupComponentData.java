@@ -3,14 +3,14 @@ package discord4j.discordjson.json.component;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
-import discord4j.discordjson.json.component.attribute.ICanBeDefault;
-import discord4j.discordjson.json.component.attribute.ICanBeRequired;
-import discord4j.discordjson.json.component.attribute.ICanHaveDescription;
-import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCount;
-import discord4j.discordjson.json.component.attribute.ICanHaveValues;
-import discord4j.discordjson.json.component.attribute.IHasCustomId;
-import discord4j.discordjson.json.component.attribute.IHasLabel;
-import discord4j.discordjson.json.component.attribute.IHaveValue;
+import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
+import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
+import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
+import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCountData;
+import discord4j.discordjson.json.component.attribute.ICanHaveValuesData;
+import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
+import discord4j.discordjson.json.component.attribute.IHasLabelData;
+import discord4j.discordjson.json.component.attribute.IHasValueData;
 import org.immutables.value.Value;
 
 import java.util.List;
@@ -18,7 +18,7 @@ import java.util.List;
 @Value.Immutable
 @JsonSerialize(as = ImmutableCheckboxGroupComponentData.class)
 @JsonDeserialize(as = ImmutableCheckboxGroupComponentData.class)
-public interface CheckboxGroupComponentData extends ComponentData, IHasCustomId, ICanBeRequired, ICanHaveRangedValueCount, ICanHaveValues {
+public interface CheckboxGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData, ICanHaveRangedValueCountData, ICanHaveValuesData {
 
     int COMPONENT_TYPE_ID = 22;
 
@@ -31,7 +31,7 @@ public interface CheckboxGroupComponentData extends ComponentData, IHasCustomId,
     @Value.Immutable
     @JsonSerialize(as = ImmutableCheckboxGroupOptionData.class)
     @JsonDeserialize(as = ImmutableCheckboxGroupOptionData.class)
-    interface CheckboxGroupOptionData extends IHaveValue, IHasLabel, ICanHaveDescription, ICanBeDefault {
+    interface CheckboxGroupOptionData extends IHasValueData, IHasLabelData, ICanHaveDescriptionData, ICanBeDefaultData {
 
         static ImmutableCheckboxGroupOptionData.Builder builder() {
             return ImmutableCheckboxGroupOptionData.builder();

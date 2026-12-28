@@ -3,10 +3,10 @@ package discord4j.discordjson.json.component;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.EmojiData;
-import discord4j.discordjson.json.component.attribute.ICanBeDefault;
-import discord4j.discordjson.json.component.attribute.ICanHaveDescription;
-import discord4j.discordjson.json.component.attribute.IHasLabel;
-import discord4j.discordjson.json.component.attribute.IHaveValue;
+import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
+import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
+import discord4j.discordjson.json.component.attribute.IHasLabelData;
+import discord4j.discordjson.json.component.attribute.IHasValueData;
 import discord4j.discordjson.json.component.type.SelectComponentDataBase;
 import discord4j.discordjson.possible.Possible;
 import org.immutables.value.Value;
@@ -29,7 +29,7 @@ public interface StringSelectComponentData extends SelectComponentDataBase {
     @Value.Immutable
     @JsonSerialize(as = ImmutableStringSelectOptionData.class)
     @JsonDeserialize(as = ImmutableStringSelectOptionData.class)
-    interface StringSelectOptionData extends IHaveValue, IHasLabel, ICanHaveDescription, ICanBeDefault {
+    interface StringSelectOptionData extends IHasValueData, IHasLabelData, ICanHaveDescriptionData, ICanBeDefaultData {
 
         static ImmutableStringSelectOptionData.Builder builder() {
             return ImmutableStringSelectOptionData.builder();

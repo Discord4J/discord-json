@@ -4,19 +4,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.ComponentData;
-import discord4j.discordjson.json.component.attribute.ICanBeRequired;
-import discord4j.discordjson.json.component.attribute.ICanHavePlaceholder;
-import discord4j.discordjson.json.component.attribute.ICanHaveValue;
-import discord4j.discordjson.json.component.attribute.IHasCustomId;
-import discord4j.discordjson.json.component.attribute.IHasStyle;
+import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
+import discord4j.discordjson.json.component.attribute.ICanHavePlaceholderData;
+import discord4j.discordjson.json.component.attribute.ICanHaveValueData;
+import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
+import discord4j.discordjson.json.component.attribute.IHasStyleData;
 import discord4j.discordjson.possible.Possible;
 import org.immutables.value.Value;
 
 @Value.Immutable
 @JsonSerialize(as = ImmutableTextInputComponentData.class)
 @JsonDeserialize(as = ImmutableTextInputComponentData.class)
-public interface TextInputComponentData extends ComponentData, IHasCustomId, ICanHaveValue, ICanBeRequired,
-        ICanHavePlaceholder, IHasStyle {
+public interface TextInputComponentData extends ComponentData, IHasCustomIdData, ICanHaveValueData, ICanBeRequiredData,
+        ICanHavePlaceholderData, IHasStyleData {
 
     int COMPONENT_TYPE_ID = 4;
 

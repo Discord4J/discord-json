@@ -1,7 +1,7 @@
 package discord4j.discordjson.json.component.attribute;
 
-public interface IHaveValue {
+public interface IHasLabelData {
 
-    String value();
+    String label();
 
 }

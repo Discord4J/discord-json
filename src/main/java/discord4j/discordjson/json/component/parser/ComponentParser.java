@@ -16,7 +16,7 @@ import discord4j.discordjson.json.component.ColorPickerComponentData;
 import discord4j.discordjson.json.component.ContainerComponentData;
 import discord4j.discordjson.json.component.FileComponentData;
 import discord4j.discordjson.json.component.FileUploadComponentData;
-import discord4j.discordjson.json.component.LabelDataComponentData;
+import discord4j.discordjson.json.component.LabelComponentData;
 import discord4j.discordjson.json.component.MediaGalleryComponentData;
 import discord4j.discordjson.json.component.MentionableSelectComponentData;
 import discord4j.discordjson.json.component.MenuActionItemComponentData;
@@ -76,8 +76,8 @@ public class ComponentParser extends JsonDeserializer<ComponentData> {
                 return codec.treeToValue(node, SeparatorComponentData.class);
             case ContainerComponentData.COMPONENT_TYPE_ID:
                 return codec.treeToValue(node, ContainerComponentData.class);
-            case LabelDataComponentData.COMPONENT_TYPE_ID:
-                return codec.treeToValue(node, LabelDataComponentData.class);
+            case LabelComponentData.COMPONENT_TYPE_ID:
+                return codec.treeToValue(node, LabelComponentData.class);
             case FileUploadComponentData.COMPONENT_TYPE_ID:
                 return codec.treeToValue(node, FileUploadComponentData.class);
             case RadioGroupComponentData.COMPONENT_TYPE_ID:

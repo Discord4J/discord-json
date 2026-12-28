@@ -2,8 +2,8 @@ package discord4j.discordjson.json.component.attribute;
 
 import discord4j.discordjson.possible.Possible;
 
-public interface ICanBeRequired {
+public interface ICanBeDisabledData {
 
-    Possible<Boolean> required();
+    Possible<Boolean> disabled();
 
 }
