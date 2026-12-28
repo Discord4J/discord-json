@@ -10,4 +10,7 @@ import discord4j.discordjson.json.component.attribute.interaction.IHasValuesInIn
 
 public interface SelectComponentDataBase extends ComponentData, IHasCustomIdData, ICanBeDisabledData, ICanHaveRangedValueCountData,
         ICanBeRequiredData, ICanHavePlaceholderData, IHasValuesInInteractionsData {
+
+    interface Builder extends IHasCustomIdData.Builder, ICanBeDisabledData.Builder, ICanHaveRangedValueCountData.Builder,
+            ICanBeRequiredData.Builder, ICanHavePlaceholderData.Builder {}
 }

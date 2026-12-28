@@ -6,4 +6,7 @@ public interface ICanBeDisabledData {
 
     Possible<Boolean> disabled();
 
+    interface Builder {
+        Object disabled(Possible<Boolean> disabled);
+    }
 }

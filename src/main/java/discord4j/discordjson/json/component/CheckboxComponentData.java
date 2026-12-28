@@ -15,8 +15,11 @@ public interface CheckboxComponentData extends ComponentData, IHasCustomIdData, 
 
     int COMPONENT_TYPE_ID = 23;
 
-    static ImmutableCheckboxComponentData.Builder builder() {
-        return ImmutableCheckboxComponentData.builder().type(CheckboxComponentData.COMPONENT_TYPE_ID);
+    static CheckboxComponentData.Builder builder() {
+        return new Builder().type(CheckboxComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableCheckboxComponentData.Builder
+            implements IHasCustomIdData.Builder, ICanBeDefaultData.Builder, ICanHaveValueData.Builder {}
 
 }

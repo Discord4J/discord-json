@@ -11,4 +11,8 @@ public interface ICanHaveRangedValueCountData {
     @JsonProperty("max_values")
     Possible<Integer> maxValues();
 
+    interface Builder {
+        Object minValues(Possible<Integer> minValues);
+        Object maxValues(Possible<Integer> maxValues);
+    }
 }

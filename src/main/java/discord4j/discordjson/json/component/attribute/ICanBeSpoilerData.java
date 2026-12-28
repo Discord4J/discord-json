@@ -6,4 +6,7 @@ public interface ICanBeSpoilerData {
 
     Possible<Boolean> spoiler();
 
+    interface Builder {
+        Object spoiler(Possible<Boolean> spoiler);
+    }
 }

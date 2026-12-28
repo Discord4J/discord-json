@@ -14,9 +14,12 @@ public interface LabelComponentData extends ComponentData, IHasLabelData, ICanHa
 
     int COMPONENT_TYPE_ID = 18;
 
-    static ImmutableLabelComponentData.Builder builder() {
-        return ImmutableLabelComponentData.builder().type(LabelComponentData.COMPONENT_TYPE_ID);
+    static LabelComponentData.Builder builder() {
+        return new Builder().type(LabelComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableLabelComponentData.Builder
+            implements IHasLabelData.Builder, ICanHaveDescriptionData.Builder {}
 
     ComponentData component();
 

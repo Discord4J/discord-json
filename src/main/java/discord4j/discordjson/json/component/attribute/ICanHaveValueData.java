@@ -6,4 +6,7 @@ public interface ICanHaveValueData {
 
     Possible<String> value();
 
+    interface Builder {
+        Object value(Possible<String> value);
+    }
 }

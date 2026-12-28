@@ -20,9 +20,12 @@ public interface StringSelectComponentData extends SelectComponentDataBase {
 
     int COMPONENT_TYPE_ID = 3;
 
-    static ImmutableStringSelectComponentData.Builder builder() {
-        return ImmutableStringSelectComponentData.builder().type(StringSelectComponentData.COMPONENT_TYPE_ID);
+    static StringSelectComponentData.Builder builder() {
+        return new Builder().type(StringSelectComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableStringSelectComponentData.Builder
+            implements SelectComponentDataBase.Builder {}
 
     List<StringSelectOptionData> options();
 
@@ -31,9 +34,13 @@ public interface StringSelectComponentData extends SelectComponentDataBase {
     @JsonDeserialize(as = ImmutableStringSelectOptionData.class)
     interface StringSelectOptionData extends IHasValueData, IHasLabelData, ICanHaveDescriptionData, ICanBeDefaultData {
 
-        static ImmutableStringSelectOptionData.Builder builder() {
-            return ImmutableStringSelectOptionData.builder();
+        static StringSelectOptionData.Builder builder() {
+            return new Builder();
         }
+
+        class Builder extends ImmutableStringSelectOptionData.Builder
+                implements IHasValueData.Builder, IHasLabelData.Builder, ICanHaveDescriptionData.Builder,
+                ICanBeDefaultData.Builder {}
 
         Possible<EmojiData> emoji();
 

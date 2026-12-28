@@ -13,9 +13,12 @@ public interface SectionComponentData extends ComponentData, IHasChildsComponent
 
     int COMPONENT_TYPE_ID = 9;
 
-    static ImmutableSectionComponentData.Builder builder() {
-        return ImmutableSectionComponentData.builder().type(SectionComponentData.COMPONENT_TYPE_ID);
+    static SectionComponentData.Builder builder() {
+        return new Builder().type(SectionComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableSectionComponentData.Builder
+            implements IHasChildsComponentData.Builder {}
 
     ComponentData accessory();
 

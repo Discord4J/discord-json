@@ -8,4 +8,7 @@ public interface ICanHaveNullableDescriptionData {
 
     Possible<Optional<String>> description();
 
+    interface Builder {
+        Object description(Possible<Optional<String>> description);
+    }
 }

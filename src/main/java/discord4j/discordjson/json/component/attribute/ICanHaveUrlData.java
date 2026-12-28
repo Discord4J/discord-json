@@ -6,4 +6,7 @@ public interface ICanHaveUrlData {
 
     Possible<String> url();
 
+    interface Builder {
+        Object url(Possible<String> url);
+    }
 }

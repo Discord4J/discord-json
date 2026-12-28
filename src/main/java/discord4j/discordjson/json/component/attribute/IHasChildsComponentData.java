@@ -8,4 +8,7 @@ public interface IHasChildsComponentData {
 
     List<ComponentData> components();
 
+    interface Builder {
+        Object components(Iterable<? extends ComponentData> components);
+    }
 }

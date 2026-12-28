@@ -12,9 +12,12 @@ import java.util.List;
 @JsonDeserialize(as = ImmutableOverflowMenuGroupData.class)
 public interface OverflowMenuGroupData extends ICanHaveLabelData {
 
-    static ImmutableOverflowMenuGroupData.Builder builder() {
-        return ImmutableOverflowMenuGroupData.builder();
+    static OverflowMenuGroupData.Builder builder() {
+        return new Builder();
     }
+
+    class Builder extends ImmutableOverflowMenuGroupData.Builder
+            implements ICanHaveLabelData.Builder {}
 
     List<MenuActionItemComponentData> components();
 

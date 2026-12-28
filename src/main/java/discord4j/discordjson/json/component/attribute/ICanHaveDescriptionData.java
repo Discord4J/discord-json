@@ -6,4 +6,7 @@ public interface ICanHaveDescriptionData {
 
     Possible<String> description();
 
+    interface Builder {
+        Object description(Possible<String> description);
+    }
 }

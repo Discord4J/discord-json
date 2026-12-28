@@ -16,13 +16,17 @@ import java.util.List;
 @Value.Immutable
 @JsonSerialize(as = ImmutableFileUploadComponentData.class)
 @JsonDeserialize(as = ImmutableFileUploadComponentData.class)
-public interface FileUploadComponentData extends ComponentData, IHasCustomIdData, ICanHaveRangedValueCountData, ICanBeRequiredData {
+public interface FileUploadComponentData extends ComponentData, IHasCustomIdData, ICanHaveRangedValueCountData,
+        ICanBeRequiredData {
 
     int COMPONENT_TYPE_ID = 19;
 
-    static ImmutableFileUploadComponentData.Builder builder() {
-        return ImmutableFileUploadComponentData.builder().type(FileUploadComponentData.COMPONENT_TYPE_ID);
+    static FileUploadComponentData.Builder builder() {
+        return new Builder().type(FileUploadComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableFileUploadComponentData.Builder
+            implements IHasCustomIdData.Builder, ICanHaveRangedValueCountData.Builder, ICanBeRequiredData.Builder {}
 
     Possible<List<Id>> values();
 

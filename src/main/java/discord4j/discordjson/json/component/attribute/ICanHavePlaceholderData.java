@@ -6,4 +6,7 @@ public interface ICanHavePlaceholderData {
 
     Possible<String> placeholder();
 
+    interface Builder {
+        Object placeholder(Possible<String> placeholder);
+    }
 }

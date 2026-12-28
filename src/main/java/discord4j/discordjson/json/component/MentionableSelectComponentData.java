@@ -3,6 +3,7 @@ package discord4j.discordjson.json.component;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.component.type.SelectComponentData;
+import discord4j.discordjson.json.component.type.SelectComponentDataBase;
 import org.immutables.value.Value;
 
 @Value.Immutable
@@ -12,8 +13,11 @@ public interface MentionableSelectComponentData extends SelectComponentData {
 
     int COMPONENT_TYPE_ID = 7;
 
-    static ImmutableMentionableSelectComponentData.Builder builder() {
-        return ImmutableMentionableSelectComponentData.builder().type(MentionableSelectComponentData.COMPONENT_TYPE_ID);
+    static MentionableSelectComponentData.Builder builder() {
+        return new Builder().type(MentionableSelectComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableMentionableSelectComponentData.Builder
+            implements SelectComponentDataBase.Builder {}
 
 }

@@ -20,9 +20,13 @@ public interface TextInputComponentData extends ComponentData, IHasCustomIdData,
 
     int COMPONENT_TYPE_ID = 4;
 
-    static ImmutableTextInputComponentData.Builder builder() {
-        return ImmutableTextInputComponentData.builder().type(TextInputComponentData.COMPONENT_TYPE_ID);
+    static TextInputComponentData.Builder builder() {
+        return new Builder().type(TextInputComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableTextInputComponentData.Builder
+            implements IHasCustomIdData.Builder, ICanHaveValueData.Builder, ICanBeRequiredData.Builder,
+            ICanHavePlaceholderData.Builder, IHasStyleData.Builder {}
 
     @JsonProperty("min_length")
     Possible<Integer> minLength();

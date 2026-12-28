@@ -8,4 +8,7 @@ public interface ICanHaveValuesData {
 
     Possible<List<String>> values();
 
+    interface Builder {
+        Object values(Possible<List<String>> values);
+    }
 }

@@ -6,4 +6,7 @@ public interface ICanBeRequiredData {
 
     Possible<Boolean> required();
 
+    interface Builder {
+        Object required(Possible<Boolean> required);
+    }
 }

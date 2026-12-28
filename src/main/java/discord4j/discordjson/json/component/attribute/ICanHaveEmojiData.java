@@ -7,4 +7,7 @@ public interface ICanHaveEmojiData {
 
     Possible<EmojiData> emoji();
 
+    interface Builder {
+        Object emoji(Possible<EmojiData> emoji);
+    }
 }

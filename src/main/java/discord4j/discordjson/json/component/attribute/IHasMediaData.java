@@ -6,4 +6,7 @@ public interface IHasMediaData {
 
     UnfurledMediaItemData media();
 
+    interface Builder {
+        Object media(UnfurledMediaItemData media);
+    }
 }

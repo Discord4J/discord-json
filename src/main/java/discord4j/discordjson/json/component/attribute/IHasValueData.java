@@ -4,4 +4,7 @@ public interface IHasValueData {
 
     String value();
 
+    interface Builder {
+        Object value(String value);
+    }
 }

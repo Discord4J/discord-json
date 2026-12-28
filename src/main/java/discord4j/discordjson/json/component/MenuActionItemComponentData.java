@@ -15,12 +15,18 @@ import org.immutables.value.Value;
 @Value.Immutable
 @JsonSerialize(as = ImmutableMenuActionItemComponentData.class)
 @JsonDeserialize(as = ImmutableMenuActionItemComponentData.class)
-public interface MenuActionItemComponentData extends ComponentData, ICanHaveCustomIdData, IHasLabelData, IHasStyleData, ICanHaveDescriptionData, ICanHaveEmojiData, ICanHaveUrlData, ICanBeDisabledData {
+public interface MenuActionItemComponentData extends ComponentData, ICanHaveCustomIdData, IHasLabelData,
+        IHasStyleData, ICanHaveDescriptionData, ICanHaveEmojiData, ICanHaveUrlData, ICanBeDisabledData {
 
     int COMPONENT_TYPE_ID = 26;
 
-    static ImmutableMenuActionItemComponentData.Builder builder() {
-        return ImmutableMenuActionItemComponentData.builder().type(MenuActionItemComponentData.COMPONENT_TYPE_ID);
+    static MenuActionItemComponentData.Builder builder() {
+        return new Builder().type(MenuActionItemComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableMenuActionItemComponentData.Builder
+            implements ICanHaveCustomIdData.Builder, IHasLabelData.Builder, IHasStyleData.Builder,
+            ICanHaveDescriptionData.Builder, ICanHaveEmojiData.Builder, ICanHaveUrlData.Builder,
+            ICanBeDisabledData.Builder {}
 
 }

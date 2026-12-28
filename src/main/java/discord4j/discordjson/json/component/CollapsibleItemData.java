@@ -11,10 +11,15 @@ import org.immutables.value.Value;
 @Value.Immutable
 @JsonSerialize(as = ImmutableCollapsibleItemData.class)
 @JsonDeserialize(as = ImmutableCollapsibleItemData.class)
-public interface CollapsibleItemData extends IHasLabelData, ICanHaveDescriptionData, IHasChildsComponentData, ICanBeExpandedData {
+public interface CollapsibleItemData extends IHasLabelData, ICanHaveDescriptionData, IHasChildsComponentData,
+        ICanBeExpandedData {
 
-    static ImmutableCollapsibleItemData.Builder builder() {
-        return ImmutableCollapsibleItemData.builder();
+    static CollapsibleItemData.Builder builder() {
+        return new Builder();
     }
+
+    class Builder extends ImmutableCollapsibleItemData.Builder
+            implements IHasLabelData.Builder, ICanHaveDescriptionData.Builder, IHasChildsComponentData.Builder,
+            ICanBeExpandedData.Builder {}
 
 }

@@ -7,4 +7,7 @@ public interface IHasCustomIdData {
     @JsonProperty("custom_id")
     String customId();
 
+    interface Builder {
+        Object customId(String customId);
+    }
 }

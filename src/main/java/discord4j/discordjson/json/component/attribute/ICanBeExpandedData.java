@@ -6,4 +6,7 @@ public interface ICanBeExpandedData {
 
     Possible<Boolean> expanded();
 
+    interface Builder {
+        Object expanded(Possible<Boolean> expanded);
+    }
 }

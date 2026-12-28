@@ -18,9 +18,12 @@ public interface ColorPickerComponentData extends ComponentData, IHasCustomIdDat
 
     int COMPONENT_TYPE_ID = 28;
 
-    static ImmutableColorPickerComponentData.Builder builder() {
-        return ImmutableColorPickerComponentData.builder().type(ColorPickerComponentData.COMPONENT_TYPE_ID);
+    static ColorPickerComponentData.Builder builder() {
+        return new Builder().type(ColorPickerComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableColorPickerComponentData.Builder
+            implements IHasCustomIdData.Builder, ICanBeRequiredData.Builder {}
 
     @JsonProperty("default")
     Possible<Integer> defaultValue();

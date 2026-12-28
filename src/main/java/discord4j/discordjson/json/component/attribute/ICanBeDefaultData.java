@@ -8,4 +8,7 @@ public interface ICanBeDefaultData {
     @JsonProperty("default")
     Possible<Boolean> isDefault();
 
+    interface Builder {
+        Object isDefault(Possible<Boolean> isDefault);
+    }
 }

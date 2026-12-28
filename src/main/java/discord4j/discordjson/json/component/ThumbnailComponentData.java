@@ -12,13 +12,17 @@ import org.immutables.value.Value;
 @Value.Immutable
 @JsonSerialize(as = ImmutableThumbnailComponentData.class)
 @JsonDeserialize(as = ImmutableThumbnailComponentData.class)
-public interface ThumbnailComponentData extends ComponentData, ICanHaveDescriptionData, ICanBeSpoilerData, IHasMediaData {
+public interface ThumbnailComponentData extends ComponentData, ICanHaveDescriptionData, ICanBeSpoilerData,
+        IHasMediaData {
 
     int COMPONENT_TYPE_ID = 11;
 
-    static ImmutableThumbnailComponentData.Builder builder() {
-        return ImmutableThumbnailComponentData.builder().type(ThumbnailComponentData.COMPONENT_TYPE_ID);
+    static ThumbnailComponentData.Builder builder() {
+        return new Builder().type(ThumbnailComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableThumbnailComponentData.Builder
+            implements ICanHaveDescriptionData.Builder, ICanBeSpoilerData.Builder, IHasMediaData.Builder {}
 
     Possible<Integer> size();
 

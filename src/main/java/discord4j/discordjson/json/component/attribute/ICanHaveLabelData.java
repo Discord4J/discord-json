@@ -6,4 +6,7 @@ public interface ICanHaveLabelData {
 
     Possible<String> label();
 
+    interface Builder {
+        Object label(Possible<String> label);
+    }
 }

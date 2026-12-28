@@ -8,4 +8,7 @@ public interface ICanHaveCustomIdData {
     @JsonProperty("custom_id")
     Possible<String> customId();
 
+    interface Builder {
+        Object customId(Possible<String> customId);
+    }
 }

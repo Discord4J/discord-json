@@ -18,9 +18,12 @@ public interface ContainerComponentData extends ComponentData, IHasChildsCompone
 
     int COMPONENT_TYPE_ID = 17;
 
-    static ImmutableContainerComponentData.Builder builder() {
-        return ImmutableContainerComponentData.builder().type(ContainerComponentData.COMPONENT_TYPE_ID);
+    static ContainerComponentData.Builder builder() {
+        return new Builder().type(ContainerComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableContainerComponentData.Builder
+            implements IHasChildsComponentData.Builder, ICanBeSpoilerData.Builder {}
 
     @JsonProperty("accent_color")
     Possible<Optional<Integer>> accentColor();

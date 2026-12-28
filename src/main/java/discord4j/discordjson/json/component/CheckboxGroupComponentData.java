@@ -18,13 +18,17 @@ import java.util.List;
 @Value.Immutable
 @JsonSerialize(as = ImmutableCheckboxGroupComponentData.class)
 @JsonDeserialize(as = ImmutableCheckboxGroupComponentData.class)
-public interface CheckboxGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData, ICanHaveRangedValueCountData, IHasValuesInInteractionsData {
+public interface CheckboxGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData,
+        ICanHaveRangedValueCountData, IHasValuesInInteractionsData {
 
     int COMPONENT_TYPE_ID = 22;
 
-    static ImmutableCheckboxGroupComponentData.Builder builder() {
-        return ImmutableCheckboxGroupComponentData.builder().type(CheckboxGroupComponentData.COMPONENT_TYPE_ID);
+    static CheckboxGroupComponentData.Builder builder() {
+        return new Builder().type(CheckboxGroupComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableCheckboxGroupComponentData.Builder
+            implements IHasCustomIdData.Builder, ICanBeRequiredData.Builder, ICanHaveRangedValueCountData.Builder {}
 
     List<CheckboxGroupOptionData> options();
 
@@ -33,9 +37,13 @@ public interface CheckboxGroupComponentData extends ComponentData, IHasCustomIdD
     @JsonDeserialize(as = ImmutableCheckboxGroupOptionData.class)
     interface CheckboxGroupOptionData extends IHasValueData, IHasLabelData, ICanHaveDescriptionData, ICanBeDefaultData {
 
-        static ImmutableCheckboxGroupOptionData.Builder builder() {
-            return ImmutableCheckboxGroupOptionData.builder();
+        static CheckboxGroupOptionData.Builder builder() {
+            return new Builder();
         }
+
+        class Builder extends ImmutableCheckboxGroupOptionData.Builder
+                implements IHasValueData.Builder, IHasLabelData.Builder, ICanHaveDescriptionData.Builder,
+                ICanBeDefaultData.Builder {}
 
     }
 

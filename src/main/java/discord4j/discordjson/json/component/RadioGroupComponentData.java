@@ -6,7 +6,6 @@ import discord4j.discordjson.json.ComponentData;
 import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
 import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
-import discord4j.discordjson.json.component.attribute.ICanHaveValueData;
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import discord4j.discordjson.json.component.attribute.IHasValueData;
@@ -18,13 +17,17 @@ import java.util.List;
 @Value.Immutable
 @JsonSerialize(as = ImmutableRadioGroupComponentData.class)
 @JsonDeserialize(as = ImmutableRadioGroupComponentData.class)
-public interface RadioGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData, IHasValueInInteractionsData {
+public interface RadioGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData,
+        IHasValueInInteractionsData {
 
     int COMPONENT_TYPE_ID = 21;
 
-    static ImmutableRadioGroupComponentData.Builder builder() {
-        return ImmutableRadioGroupComponentData.builder().type(RadioGroupComponentData.COMPONENT_TYPE_ID);
+    static RadioGroupComponentData.Builder builder() {
+        return new Builder().type(RadioGroupComponentData.COMPONENT_TYPE_ID);
     }
+
+    class Builder extends ImmutableRadioGroupComponentData.Builder
+            implements IHasCustomIdData.Builder, ICanBeRequiredData.Builder {}
 
     List<RadioGroupOptionData> options();
 
@@ -33,9 +36,13 @@ public interface RadioGroupComponentData extends ComponentData, IHasCustomIdData
     @JsonDeserialize(as = ImmutableRadioGroupOptionData.class)
     interface RadioGroupOptionData extends IHasValueData, IHasLabelData, ICanHaveDescriptionData, ICanBeDefaultData {
 
-        static ImmutableRadioGroupOptionData.Builder builder() {
-            return ImmutableRadioGroupOptionData.builder();
+        static RadioGroupOptionData.Builder builder() {
+            return new Builder();
         }
+
+        class Builder extends ImmutableRadioGroupOptionData.Builder
+                implements IHasValueData.Builder, IHasLabelData.Builder, ICanHaveDescriptionData.Builder,
+                ICanBeDefaultData.Builder {}
 
     }
 
