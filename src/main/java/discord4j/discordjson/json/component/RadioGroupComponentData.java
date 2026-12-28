@@ -10,6 +10,7 @@ import discord4j.discordjson.json.component.attribute.ICanHaveValueData;
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import discord4j.discordjson.json.component.attribute.IHasValueData;
+import discord4j.discordjson.json.component.attribute.interaction.IHasValueInInteractionsData;
 import org.immutables.value.Value;
 
 import java.util.List;
@@ -17,7 +18,7 @@ import java.util.List;
 @Value.Immutable
 @JsonSerialize(as = ImmutableRadioGroupComponentData.class)
 @JsonDeserialize(as = ImmutableRadioGroupComponentData.class)
-public interface RadioGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData, ICanHaveValueData {
+public interface RadioGroupComponentData extends ComponentData, IHasCustomIdData, ICanBeRequiredData, IHasValueInInteractionsData {
 
     int COMPONENT_TYPE_ID = 21;
 
