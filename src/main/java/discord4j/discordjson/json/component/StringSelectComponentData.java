@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.json.EmojiData;
 import discord4j.discordjson.json.component.attribute.ICanBeDefaultData;
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
+import discord4j.discordjson.json.component.attribute.ICanHaveEmojiData;
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import discord4j.discordjson.json.component.attribute.IHasValueData;
 import discord4j.discordjson.json.component.type.SelectComponentDataBase;
@@ -32,15 +33,16 @@ public interface StringSelectComponentData extends SelectComponentDataBase {
     @Value.Immutable
     @JsonSerialize(as = ImmutableStringSelectOptionData.class)
     @JsonDeserialize(as = ImmutableStringSelectOptionData.class)
-    interface StringSelectOptionData extends IHasValueData, IHasLabelData, ICanHaveDescriptionData, ICanBeDefaultData {
+    interface StringSelectOptionData extends IHasValueData, IHasLabelData, ICanHaveEmojiData, ICanHaveDescriptionData
+            , ICanBeDefaultData {
 
         static StringSelectOptionData.Builder builder() {
             return new Builder();
         }
 
         class Builder extends ImmutableStringSelectOptionData.Builder
-                implements IHasValueData.Builder, IHasLabelData.Builder, ICanHaveDescriptionData.Builder,
-                ICanBeDefaultData.Builder {}
+                implements IHasValueData.Builder, IHasLabelData.Builder, ICanHaveEmojiData.Builder,
+                ICanHaveDescriptionData.Builder, ICanBeDefaultData.Builder {}
 
         Possible<EmojiData> emoji();
 
