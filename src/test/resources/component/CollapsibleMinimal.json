@@ -1,0 +1,14 @@
+{
+  "type": 24,
+  "items": [
+    {
+      "label": "Details",
+      "components": [
+        {
+          "type": 10,
+          "content": "x"
+        }
+      ]
+    }
+  ]
+}
