@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import discord4j.discordjson.possible.Possible;
 import org.immutables.value.Value;
 
+import java.util.Optional;
+
 @Value.Immutable
 @JsonSerialize(as = ImmutableEmbedImageData.class)
 @JsonDeserialize(as = ImmutableEmbedImageData.class)
@@ -30,7 +32,7 @@ public interface EmbedImageData {
     @JsonProperty("placeholder_version")
     Possible<Integer> placeholderVersion();
 
-    Possible<String> description();
+    Possible<Optional<String>> description();
 
     Possible<Integer> flags();
 }
